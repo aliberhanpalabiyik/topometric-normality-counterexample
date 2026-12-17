@@ -2,12 +2,12 @@
 
 **Ali Berhan Palabıyık** · [Paper (PDF)](paper/Topometric.pdf) · [LaTeX](paper/Topometric.tex) · [Main theorem in Lean](Topometric.lean#L313-L318) · [Proof guide and verification](VERIFICATION.md)
 
-Ben Yaacov asks whether the automorphism group of every metric structure is topometrically normal for the pointwise topology and the uniform metric. This note gives a negative answer to the automorphism-group part of [Question 2.10](https://math.hawaii.edu/home/jla/187-698-1-PB.pdf#page=12).
+In [*Lipschitz functions on topometric spaces*, Question 2.10](https://math.hawaii.edu/home/jla/187-698-1-PB.pdf#page=12), Itaï Ben Yaacov asks whether the automorphism group of every metric structure is topometrically normal. We give a negative answer using a countable complete metric space with just two positive distances.
 
-The example is a countable complete metric space with two positive distances. In its full isometry group, a closed set $F$ lies at uniform distance one from the identity $e$. Nevertheless,
+In its full isometry group, a sequence of isometries converges pointwise to the identity $e$. Every term has uniform distance at most $1/2$ from the same pointwise closed set $F$, while the limit has distance $1$. Thus
 
 $$
-e \in \overline{B(F,1/2)},\qquad
+e \in \overline{B(F,1/2)}\setminus B(F,1/2),\qquad
 B(F,1/2)=\{g : d_{\mathrm u}(g,F)\le 1/2\}.
 $$
 

@@ -36,34 +36,56 @@
 \end{center}
 
 \begin{abstract}
-We answer the automorphism-group part of Ben Yaacov's Question~2.10
-in the negative. A countable complete metric space with two positive
-distances suffices. In its isometry group, a closed set lies at uniform
-distance one from the identity, yet the largest gap between them
-witnessed by a continuous $1$-Lipschitz function is exactly one half.
+We construct a countable complete metric space whose isometry group
+fails to be topometrically normal, answering a question of Ben Yaacov.
+A closed set lies at uniform distance one from the identity, yet the
+largest gap between them witnessed by a continuous $1$-Lipschitz
+function is exactly one half.
 \end{abstract}
 
-\section*{The question}
+\noindent{\small\textbf{AI declaration.}
+Under my direction, OpenAI Codex developed the counterexample, drafted
+this paper, and wrote and checked the proofs in Lean~4.\par}
 
-Let $M$ be a bounded metric structure. On $G=\Aut(M)$ consider the topology
-of pointwise convergence and the uniform metric
+\section*{Introduction}
+
+Let $(M,d)$ be a bounded metric structure and let $G=\Aut(M)$.
+In the \emph{pointwise topology}, a basic neighbourhood of $g\in G$
+consists of those $h\in G$ for which $hx$ lies in a prescribed neighbourhood
+of $gx$ at each of finitely many points $x\in M$.
+The \emph{uniform metric} on $G$ is given by
 \[
   \du(g,h)=\sup_{x\in M}d(gx,hx).
 \]
-Throughout, continuity and closedness refer to the pointwise topology
-on $G$, and Lipschitz bounds refer to $\du$. Ben Yaacov proved that this
-pair makes $G$ a completely regular topometric space and asked whether it
-is always topometrically normal \cite[Proposition~2.9 and Question~2.10]{BY}.
+We use the pointwise topology for closure and continuity on $G$, and
+the uniform metric for distances and Lipschitz bounds.
 
-For a nonempty closed set $F\subseteq G$, put
+\medskip
+\noindent\textbf{Topometric normality.}
+A \emph{topometric space} $(X,\tau,\rho)$ is a topological space $(X,\tau)$
+equipped with a metric $\rho$ whose topology refines $\tau$. We also require
+$\rho$ to be lower semicontinuous, meaning that $\{(x,y):\rho(x,y)\le r\}$
+is closed in $(X,\tau)^2$ for every $r$.
+For $\varnothing\ne F\subseteq X$ and $r>0$, set
 \[
-  \du(g,F)=\inf_{f\in F}\du(g,f),
-  \qquad B(F,r)=\{g\in G:\du(g,F)\le r\}.
+  \rho(x,F)=\inf_{y\in F}\rho(x,y),\qquad
+  B(F,r)=\{x\in X:\rho(x,F)\le r\}.
 \]
-Topometric normality requires that closed sets at positive distance admit
-disjoint open neighbourhoods and that $B(F,r)$ be closed for every such $F$
-and every $r>0$ \cite[Definitions~1.1 and~1.2]{BY}. We exhibit a failure
-of the second condition.
+The space is \emph{topometrically normal} if closed sets at positive
+distance have disjoint open neighbourhoods and if $B(F,r)$ is closed
+for every nonempty closed $F$ and every $r>0$
+\cite[Definitions~0.1, 1.1 and~1.2]{BY}.
+
+Ben Yaacov proved that $G$ with the pointwise topology and $\du$ is a
+completely regular topometric space. He asked whether it is always
+topometrically normal \cite[Proposition~2.9 and Question~2.10]{BY}.
+
+Consider the closed-neighbourhood condition. Suppose $g_n\to g$ pointwise.
+For a fixed $f\in G$, if $\du(g_n,f)\le r$ for every $n$, then
+$\du(g,f)\le r$ by passing to the limit at each $x\in M$.
+Does the same conclusion hold for distance to a closed set $F$?
+It can fail even when $M$ carries only its metric, so that $G$ is
+the full isometry group.
 
 \begin{theorem}
 There exist a countable complete pure metric space $M$ and a nonempty
@@ -79,12 +101,6 @@ $\varphi\colon\Aut(M)\to\R$ satisfies
 \]
 \end{theorem}
 
-\noindent
-The construction pairs two transpositions. The first records the index
-$n$ in the image of a single point $a_0$. Removing it changes the isometry
-by at most $\half$. The second moves a point by distance one, but its
-support eventually avoids each fixed point.
-
 \newpage
 \section*{Proof}
 
@@ -96,13 +112,15 @@ and $d(x,y)=1$ otherwise. Two nonzero distances sum to at least one,
 so the triangle inequality holds. Every Cauchy sequence is eventually
 constant. Thus $M$ is complete, and its topology is discrete.
 
-The only structure on $M$ is its metric, so $G$ consists of all surjective
-isometries. The supremum defining $\du$ is bounded by one. The metric
+On $G$ the supremum defining $\du$ is bounded by one. The metric
 axioms follow pointwise, taking suprema in the triangle inequality.
-Each sublevel set $\{\du\le r\}$ in $G^2$ is the intersection over $x\in M$
-of the closed sets $\{(g,h):d(gx,hx)\le r\}$. Also $\du(g,h)<\half$
-forces $g=h$. Hence $\du$ is lower semicontinuous and induces a topology
-refining the pointwise topology, as required in \cite[Definition~0.1]{BY}.
+Each evaluation $g\mapsto gx$ is continuous, so
+\[
+  \{(g,h):\du(g,h)\le r\}
+  =\bigcap_{x\in M}\{(g,h):d(gx,hx)\le r\}
+\]
+is closed in $G^2$. Also $\du(g,h)<\half$ forces $g=h$, so the topology
+induced by $\du$ is discrete and refines the pointwise topology.
 
 \medskip
 \noindent\textit{The closed set.}
@@ -123,8 +141,7 @@ agree with $g$ at $x$. Hence $g=f_n$ and $F$ is closed.
 \noindent\textit{Failure of normality.}
 The maps $v_n$ fix $A$ and eventually fix each $b_i$, so $v_n\to e$
 pointwise. On $B$ the maps $v_n$ and $f_n$ agree, and on $A$ their values
-are at distance at most $\half$. In contrast, $f_n$ moves $b_{2(n+1)}$
-by one. Thus
+are at distance at most $\half$. Since $f_n$ moves $b_{2(n+1)}$ by one, we have
 \[
    \du(v_n,f_n)\le\half,\qquad \du(e,f_n)=1.
 \]
@@ -149,8 +166,7 @@ $\varphi(f_n)=\half$ for every $n$.\hfill$\square$
 {\small\noindent\textbf{Formalization.}
 The \href{\repo}{Lean 4 repository} contains the proof in
 \texttt{Topometric.lean}, culminating in \texttt{TopometricCounterexample.counterexample}.
-OpenAI Codex developed the construction, drafted this note and wrote the
-Lean proofs under the author's direction.\par}
+The accompanying \href{\repo/blob/main/VERIFICATION.md}{proof guide} matches the steps above to their Lean declarations.\par}
 
 \begin{thebibliography}{1}
 \small
