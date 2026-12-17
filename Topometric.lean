@@ -29,6 +29,9 @@ instance countable : Countable Point := by
   refine ⟨⟨fun | a i => 2 * i | b i => 2 * i + 1, ?_⟩⟩
   rintro (i|i) (j|j) h <;> simp only [Point.a.injEq, Point.b.injEq] at * <;> omega
 
+instance infinite : Infinite Point :=
+  Infinite.of_injective a fun _ _ h => Point.a.inj h
+
 def small : Point → Prop
   | a _ => True
   | b _ => False
@@ -57,6 +60,25 @@ instance : MetricSpace Point where
     by_contra hn
     simp only [d, if_neg hn] at h
     split at h <;> norm_num at h
+
+def nonzeroDistances : Set ℝ := {r | ∃ x y : Point, x ≠ y ∧ dist x y = r}
+
+/-- The two positive distances both occur, and there are no others. -/
+theorem distance_spectrum : nonzeroDistances = {1 / 2, 1} := by
+  ext r
+  change (∃ x y : Point, x ≠ y ∧ dist x y = r) ↔ r = 1 / 2 ∨ r = 1
+  constructor
+  · rintro ⟨x, y, h, rfl⟩
+    change d x y = 1 / 2 ∨ d x y = 1
+    simp only [d, if_neg h]
+    split <;> simp
+  · rintro (rfl | rfl)
+    · refine ⟨a 0, a 1, by decide, ?_⟩
+      change d (a 0) (a 1) = 1 / 2
+      norm_num [d, small]
+    · refine ⟨a 0, b 0, by decide, ?_⟩
+      change d (a 0) (b 0) = 1
+      simp [d, small]
 
 theorem bounded (x y : Point) : dist x y ≤ 1 := by
   change d x y ≤ 1
@@ -186,22 +208,32 @@ theorem closed_F : IsClosed F := by
   subst m
   exact hx
 
-theorem near (n : ℕ) : U (v n) (f n) ≤ 1 / 2 := by
-  apply ciSup_le
-  rintro (i|i)
-  · change d (a i) (a (Equiv.swap 0 (n + 1) i)) ≤ _
-    unfold d
-    simp only [small, and_self, if_true]
-    split <;> norm_num
-  · change dist (b (flipB n i)) (b (flipB n i)) ≤ _
-    rw [dist_self]
-    norm_num
+theorem moves_a (n : ℕ) : dist (a 0) (f n (a 0)) = 1 / 2 := by
+  rw [marker]
+  change d (a 0) (a (n + 1)) = _
+  norm_num [d, small]
+
+theorem moves_b (n : ℕ) :
+    dist (b (2 * (n + 1))) (f n (b (2 * (n + 1)))) = 1 := by
+  change d (b (2 * (n + 1))) (b (flipB n (2 * (n + 1)))) = _
+  simp [flipB, Equiv.swap_apply_left, d, small]
+
+theorem near (n : ℕ) : U (v n) (f n) = 1 / 2 := by
+  apply le_antisymm
+  · apply ciSup_le
+    rintro (i|i)
+    · change d (a i) (a (Equiv.swap 0 (n + 1) i)) ≤ _
+      unfold d
+      simp only [small, and_self, if_true]
+      split <;> norm_num
+    · change dist (b (flipB n i)) (b (flipB n i)) ≤ _
+      rw [dist_self]
+      norm_num
+  · exact (moves_a n).ge.trans (eval_le (v n) (f n) (a 0))
 
 theorem far (n : ℕ) : U one (f n) = 1 := by
   apply le_antisymm (ciSup_le fun _ => bounded _ _)
-  have h := eval_le one (f n) (b (2 * (n + 1)))
-  change d (b (2 * (n + 1))) (b (flipB n (2 * (n + 1)))) ≤ _ at h
-  simpa [flipB, Equiv.swap_apply_left, d, small] using h
+  exact (moves_b n).ge.trans (eval_le one (f n) (b (2 * (n + 1))))
 
 /-! ### Failure of normality -/
 
@@ -209,8 +241,9 @@ theorem far (n : ℕ) : U one (f n) = 1 := by
 def radiusSet {X : Type*} (δ : X → X → ℝ) (s : Set X) (r : ℝ) :=
   {x : X | (⨅ y : s, δ x y) ≤ r}
 
-/-- Ben Yaacov, Definition 1.2. The second clause only needs nonempty sets,
-since a finite-radius neighbourhood of the empty set is empty. Positive
+/-- Ben Yaacov, Definition 1.2. We use a real infimum only for nonempty sets.
+Under the usual extended-distance convention the empty set has empty
+finite-radius neighbourhoods, so this omits no condition. Positive
 separation means a common strictly positive lower bound on cross-distances. -/
 def Normal {X : Type*} [TopologicalSpace X] (δ : X → X → ℝ) : Prop :=
   (∀ s t : Set X, IsClosed s → IsClosed t →
@@ -235,7 +268,7 @@ theorem identity_mem_closure : one ∈ closure (radiusSet U F (1 / 2)) := by
       refine ⟨0, ?_⟩
       rintro _ ⟨y, rfl⟩
       exact dist_nonneg.trans (eval_le _ _ (a 0))
-    exact (ciInf_le low (⟨f n, n, rfl⟩ : F)).trans (near n)
+    exact (ciInf_le low (⟨f n, n, rfl⟩ : F)).trans (near n).le
   exact mem_closure_of_tendsto conv (Eventually.of_forall hv)
 
 theorem neighborhood_fails : ¬ IsClosed (radiusSet U F (1 / 2)) := by
@@ -268,7 +301,7 @@ theorem lipschitz_gap (φ : G → ℝ) (hc : Continuous φ)
     isClosed_le continuous_const (continuous_const.dist hc)
   have he : ∀ᶠ n in atTop, r ≤ |φ one - φ (v n)| + 1 / 2 := by
     refine Eventually.of_forall fun n => (hr (f n) ⟨n, rfl⟩).trans ?_
-    have h := (hl (v n) (f n)).trans (near n)
+    have h := (hl (v n) (f n)).trans (near n).le
     have h' := abs_add_le (φ one - φ (v n)) (φ (v n) - φ (f n))
     rw [sub_add_sub_cancel] at h'
     exact h'.trans (add_le_add le_rfl h)
@@ -280,21 +313,42 @@ theorem lipschitz_gap (φ : G → ℝ) (hc : Continuous φ)
   rw [dist_self] at h
   exact sub_nonpos.mp h
 
-/-- The evaluation at the marker point attains the upper bound. -/
-def witness (g : G) : ℝ := dist (g (a 0)) (a 0)
+/-- Displacement at a single coordinate gives an admissible function. -/
+def displacement (x : Point) (g : G) : ℝ := dist (g x) x
+
+theorem displacement_continuous (x : Point) : Continuous (displacement x) :=
+  (eval_cont x).dist continuous_const
+
+theorem displacement_lipschitz (x : Point) (g h : G) :
+    |displacement x g - displacement x h| ≤ U g h :=
+  (abs_dist_sub_le (g x) (h x) x).trans (eval_le g h x)
+
+theorem displacement_gap (x : Point) (g : G) :
+    |displacement x one - displacement x g| = dist x (g x) := by
+  change |dist x x - dist (g x) x| = _
+  rw [dist_self, zero_sub, abs_neg, abs_of_nonneg dist_nonneg, dist_comm]
+
+/-- For each member of F separately the full unit gap is attained. -/
+theorem individual_gap (g : G) (hg : g ∈ F) :
+    ∃ φ : G → ℝ, Continuous φ ∧ (∀ s t : G, |φ s - φ t| ≤ U s t) ∧
+      |φ one - φ g| = 1 := by
+  obtain ⟨n, rfl⟩ := hg
+  let x := b (2 * (n + 1))
+  exact ⟨displacement x, displacement_continuous x, displacement_lipschitz x,
+    (displacement_gap x (f n)).trans (moves_b n)⟩
+
+/-- Displacement at the distinguished point a₀ attains the optimal common gap. -/
+def witness : G → ℝ := displacement (a 0)
 
 theorem witness_continuous : Continuous witness :=
-  (eval_cont (a 0)).dist continuous_const
+  displacement_continuous (a 0)
 
 theorem witness_lipschitz (g h : G) : |witness g - witness h| ≤ U g h :=
-  (abs_dist_sub_le (g (a 0)) (h (a 0)) (a 0)).trans (eval_le g h (a 0))
+  displacement_lipschitz (a 0) g h
 
 theorem witness_value (g : G) (hg : g ∈ F) : |witness one - witness g| = 1 / 2 := by
   obtain ⟨n, rfl⟩ := hg
-  unfold witness
-  rw [marker]
-  change |dist (a 0) (a 0) - d (a (n + 1)) (a 0)| = _
-  norm_num [d, small]
+  exact (displacement_gap (a 0) (f n)).trans (moves_a n)
 
 /-- A gap is a common lower bound on the differences from the identity.
 The admissible functions are continuous for the pointwise topology and
@@ -309,15 +363,20 @@ theorem sharp_gap : IsGreatest gaps (1 / 2) := by
   rintro r ⟨φ, hc, hl, hr⟩
   exact lipschitz_gap φ hc hl r hr
 
-/-- The same closed set witnesses both failures in Question 2.10. -/
+/-- The same closed set witnesses non-normality and a strict loss in the
+optimal Lipschitz gap on the full isometry group. -/
 theorem counterexample :
+    Countable Point ∧ Infinite Point ∧ CompleteSpace Point ∧ nonzeroDistances = {1 / 2, 1} ∧
     IsClosed F ∧ F.Nonempty ∧ IsClosed ({one} : Set G) ∧
     (⨅ g : F, U one g) = 1 ∧ one ∈ closure (radiusSet U F (1 / 2)) ∧
     ¬ IsClosed (radiusSet U F (1 / 2)) ∧ ¬ Normal U ∧ IsGreatest gaps (1 / 2) :=
-  ⟨closed_F, ⟨f 0, 0, rfl⟩, closed_one, identity_distance, identity_mem_closure,
+  ⟨countable, infinite, complete, distance_spectrum, closed_F, ⟨f 0, 0, rfl⟩,
+    closed_one, identity_distance, identity_mem_closure,
     neighborhood_fails, not_normal, sharp_gap⟩
 
 #print axioms countable
+#print axioms infinite
+#print axioms distance_spectrum
 #print axioms bounded
 #print axioms complete
 #print axioms closed_F
@@ -325,6 +384,8 @@ theorem counterexample :
 #print axioms exact_distance
 #print axioms sublevel_closed
 #print axioms refines
+#print axioms near
+#print axioms individual_gap
 #print axioms lipschitz_gap
 #print axioms uniformMetric
 #print axioms not_normal

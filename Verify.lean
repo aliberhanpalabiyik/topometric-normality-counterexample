@@ -21,8 +21,10 @@ def main : IO Unit := do
     decls := decls.insert c.name c
   for n in [`TopometricCounterexample.counterexample, `TopometricCounterexample.uniformMetric,
             `TopometricCounterexample.sublevel_closed, `TopometricCounterexample.refines,
-            `TopometricCounterexample.countable, `TopometricCounterexample.bounded,
-            `TopometricCounterexample.complete] do
+            `TopometricCounterexample.countable, `TopometricCounterexample.infinite,
+            `TopometricCounterexample.distance_spectrum, `TopometricCounterexample.bounded,
+            `TopometricCounterexample.complete, `TopometricCounterexample.near,
+            `TopometricCounterexample.individual_gap, `TopometricCounterexample.sharp_gap] do
     unless decls.contains n do
       throw <| IO.userError s!"Missing declaration {n}"
   let checked ← Environment.replay decls base

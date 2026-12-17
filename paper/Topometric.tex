@@ -4,7 +4,7 @@
 \usepackage[sc]{mathpazo}
 \renewcommand{\ttdefault}{lmtt}
 \usepackage{microtype}
-\usepackage[margin=31mm,top=27mm,bottom=28mm,footskip=14mm]{geometry}
+\usepackage[margin=28mm,top=25mm,bottom=25mm,footskip=13mm]{geometry}
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{174965}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
@@ -36,8 +36,8 @@
 \end{center}
 
 \begin{abstract}
-We construct a countable complete metric space whose isometry group
-fails to be topometrically normal, answering a question of Ben Yaacov.
+We construct a countably infinite complete metric space whose isometry
+group fails to be topometrically normal, answering a question of Ben Yaacov.
 A closed set lies at uniform distance one from the identity, yet the
 largest gap between them witnessed by a continuous $1$-Lipschitz
 function is exactly one half.
@@ -76,26 +76,30 @@ distance have disjoint open neighbourhoods and if $B(F,r)$ is closed
 for every nonempty closed $F$ and every $r>0$
 \cite[Definitions~0.1, 1.1 and~1.2]{BY}.
 
-Ben Yaacov proved that $G$ with the pointwise topology and $\du$ is a
-completely regular topometric space. He asked whether it is always
-topometrically normal \cite[Proposition~2.9 and Question~2.10]{BY}.
+Ben Yaacov proved that $G$ is a completely regular topometric space and
+asked whether it is always topometrically normal
+\cite[Proposition~2.9 and Question~2.10]{BY}. Consider the second condition.
+If $g_n\to g$ pointwise and $\du(g_n,f)\le r$ for a fixed $f\in G$ and
+all $n$, then $\du(g,f)\le r$ by taking limits at each point.
+Does this still hold for distance to a closed set $F$?
 
-Consider the closed-neighbourhood condition. Suppose $g_n\to g$ pointwise.
-For a fixed $f\in G$, if $\du(g_n,f)\le r$ for every $n$, then
-$\du(g,f)\le r$ by passing to the limit at each $x\in M$.
-Does the same conclusion hold for distance to a closed set $F$?
-It can fail even when $M$ carries only its metric, so that $G$ is
-the full isometry group.
+Ben Yaacov also poses the question in terms of continuous $1$-Lipschitz
+functions. If $\du(g,h)>r$, there is such a function $\varphi$ with
+$|\varphi(g)-\varphi(h)|>r$. If two closed sets are at distance greater
+than $r$, can one function do this for every pair of points, one from
+each set? In our example the best gap is only half the distance, even
+when one set is a singleton.
 
 \begin{theorem}
-There exist a countable complete pure metric space $M$ and a nonempty
-closed set $F\subseteq\Aut(M)$ such that, for the identity $e$,
+There exist a countably infinite complete metric space $M$ whose
+nonzero distances are exactly $\half$ and $1$, and a nonempty closed set
+$F$ in its full isometry group $G=\Aut(M)$ such that, for the identity $e$,
 \[
    \du(e,F)=1,\qquad e\in\overline{B(F,\half)}.
 \]
-Thus $\Aut(M)$ is not topometrically normal. Moreover, $\half$ is the largest real
-number $r$ for which some continuous $1$-Lipschitz function
-$\varphi\colon\Aut(M)\to\R$ satisfies
+Thus $G$ is not topometrically normal. Moreover, $\half$ is the largest
+real number $r$ for which some continuous $1$-Lipschitz function
+$\varphi\colon G\to\R$ satisfies
 \[
   |\varphi(e)-\varphi(f)|\ge r\qquad\text{for every } f\in F.
 \]
@@ -105,16 +109,18 @@ $\varphi\colon\Aut(M)\to\R$ satisfies
 \section*{Proof}
 
 \noindent\textit{The space.}
-Let $M=A\sqcup B$ with $A=\{a_i:i\in\N\}$ and $B=\{b_i:i\in\N\}$,
-where $\N$ starts at zero and the enumerations have no repetitions.
-Set $d(x,x)=0$. For distinct $x,y$ set $d(x,y)=\half$ if both lie in $A$,
-and $d(x,y)=1$ otherwise. Two nonzero distances sum to at least one,
-so the triangle inequality holds. Every Cauchy sequence is eventually
-constant. Thus $M$ is complete, and its topology is discrete.
+Let $M=A\sqcup B$ be the disjoint union of two copies of $\N$, with points
+$a_i$ and $b_i$ indexed from zero. Set $d(x,x)=0$.
+For distinct $x,y$ set $d(x,y)=\half$ if both lie in $A$, and $d(x,y)=1$
+otherwise. Both values occur, at $(a_0,a_1)$ and $(a_0,b_0)$ respectively.
+Two nonzero distances sum to at least one, so the triangle inequality
+holds. Every Cauchy sequence is eventually constant. Thus $M$ is
+complete and discrete.
 
-On $G$ the supremum defining $\du$ is bounded by one. The metric
-axioms follow pointwise, taking suprema in the triangle inequality.
-Each evaluation $g\mapsto gx$ is continuous, so
+We equip $M$ only with its metric, so its automorphisms are all surjective
+isometries. The supremum defining $\du$ is bounded by one, and taking
+suprema in the pointwise triangle inequality gives the triangle inequality
+for $\du$. Each evaluation $g\mapsto gx$ is continuous, so
 \[
   \{(g,h):\du(g,h)\le r\}
   =\bigcap_{x\in M}\{(g,h):d(gx,hx)\le r\}
@@ -130,23 +136,29 @@ Permuting $A$ and $B$ separately preserves $d$. For $n\ge0$ let
   \tau_n=(b_{2(n+1)}\ b_{2(n+1)+1}),\qquad
   f_n=\sigma_n\tau_n,\qquad v_n=\tau_n,
 \]
-where each transposition fixes every other point. Put $F=\{f_n:n\ge0\}$.
-If $g\in\overline F$, the open neighbourhood of $g$ prescribing its
-value at $a_0$ meets $F$. It contains exactly one $f_n$, since
-$f_n(a_0)=a_{n+1}$. For any $x\in M$, prescribing also the value at $x$
-still gives a neighbourhood meeting $F$. The same $f_n$ must therefore
-agree with $g$ at $x$. Hence $g=f_n$ and $F$ is closed.
+and put $F=\{f_n:n\ge0\}$. The image of $a_0$ under $\sigma_n$ determines
+$n$, which will ensure that $F$ is closed. The transposition $\tau_n$
+moves a point by one while eventually fixing each given point.
+Removing $\sigma_n$ costs only $\half$ in the uniform metric.
+
+Since $M$ is discrete, prescribing the image of a point is an open
+condition on $G$. If $g\in\overline F$, some $f_n$ agrees with $g$ at
+$a_0$, and $n$ is unique since $f_n(a_0)=a_{n+1}$. For any $x\in M$,
+prescribing agreement at both $a_0$ and $x$ still gives a neighbourhood
+of $g$ meeting $F$. The same $f_n$ must therefore agree with $g$ at
+every $x$. Thus $g=f_n$ and $F$ is closed.
 
 \medskip
 \noindent\textit{Failure of normality.}
 The maps $v_n$ fix $A$ and eventually fix each $b_i$, so $v_n\to e$
-pointwise. On $B$ the maps $v_n$ and $f_n$ agree, and on $A$ their values
-are at distance at most $\half$. Since $f_n$ moves $b_{2(n+1)}$ by one, we have
+pointwise. The maps $v_n$ and $f_n$ agree on $B$. On $A$ their values
+are at distance at most $\half$, with equality at $a_0$. Since $f_n$
+moves $b_{2(n+1)}$ by one,
 \[
-   \du(v_n,f_n)\le\half,\qquad \du(e,f_n)=1.
+   \du(v_n,f_n)=\half,\qquad \du(e,f_n)=1.
 \]
-Thus $v_n\in B(F,\half)$ for every $n$, whereas $\du(e,F)=1$.
-The identity lies in the closure of $B(F,\half)$ and outside the set itself.
+Thus $v_n\in B(F,\half)$ for every $n$, yet $\du(e,F)=1$.
+Hence $B(F,\half)$ omits its limit point $e$.
 
 \medskip
 \noindent\textit{The optimal gap.}
@@ -156,17 +168,19 @@ $gx=x$. For $\varphi$ and $r$ as in the theorem,
   r\le |\varphi(e)-\varphi(f_n)|
     \le |\varphi(e)-\varphi(v_n)|+\half.
 \]
-Continuity at $e$ gives $r\le\half$. Equality is attained by
-$\varphi(g)=d(g a_0,a_0)$. Evaluation at $a_0$ is continuous, and the
-reverse triangle inequality bounds $|\varphi(g)-\varphi(h)|$ by
-$d(g a_0,h a_0)\le\du(g,h)$. Finally $\varphi(e)=0$ and
-$\varphi(f_n)=\half$ for every $n$.\hfill$\square$
+Continuity at $e$ gives $r\le\half$. For each $x\in M$, the displacement
+$\varphi_x(g)=d(gx,x)$ is continuous by continuity of evaluation.
+The reverse triangle inequality gives
+$|\varphi_x(g)-\varphi_x(h)|\le d(gx,hx)\le\du(g,h)$.
+Taking $x=b_{2(n+1)}$ gives a gap of one for $e$ and $f_n$ individually.
+Taking $x=a_0$ gives the optimal gap of $\half$ for every $n$
+simultaneously.\hfill$\square$
 
 \medskip
 {\small\noindent\textbf{Formalization.}
-The \href{\repo}{Lean 4 repository} contains the proof in
-\texttt{Topometric.lean}, culminating in \texttt{TopometricCounterexample.counterexample}.
-The accompanying \href{\repo/blob/main/VERIFICATION.md}{proof guide} matches the steps above to their Lean declarations.\par}
+The \href{\repo/blob/main/VERIFICATION.md}{proof guide} matches each step
+to its declaration in \href{\repo/blob/main/Topometric.lean}{\texttt{Topometric.lean}}.
+The main Lean~4 theorem is \texttt{TopometricCounterexample.counterexample}.\par}
 
 \begin{thebibliography}{1}
 \small
