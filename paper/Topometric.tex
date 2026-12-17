@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage[margin=31mm,top=27mm,bottom=28mm,footskip=14mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={An automorphism group that is not topometrically normal},
+  pdfauthor={Ali Berhan Palabıyık}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem*{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\half}{\tfrac12}
+\newcommand{\du}{d_{\mathrm u}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\repo}{https://github.com/aliberhanpalabiyik/topometric-normality-counterexample}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries An automorphism group that is not\\[3pt]
+  topometrically normal\par}
+  \vspace{10pt}
+  {\large Ali Berhan Palabıyık\par}
+  \vspace{3pt}
+  {\small 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We answer the automorphism-group part of Ben Yaacov's Question~2.10
+in the negative. A countable complete metric space with two positive
+distances suffices. In its isometry group, a closed set lies at uniform
+distance one from the identity, yet the largest gap between them
+witnessed by a continuous $1$-Lipschitz function is exactly one half.
+\end{abstract}
+
+\section*{The question}
+
+Let $M$ be a bounded metric structure. On $G=\Aut(M)$ consider the topology
+of pointwise convergence and the uniform metric
+\[
+  \du(g,h)=\sup_{x\in M}d(gx,hx).
+\]
+Throughout, continuity and closedness refer to the pointwise topology
+on $G$, and Lipschitz bounds refer to $\du$. Ben Yaacov proved that this
+pair makes $G$ a completely regular topometric space and asked whether it
+is always topometrically normal \cite[Proposition~2.9 and Question~2.10]{BY}.
+
+For a nonempty closed set $F\subseteq G$, put
+\[
+  \du(g,F)=\inf_{f\in F}\du(g,f),
+  \qquad B(F,r)=\{g\in G:\du(g,F)\le r\}.
+\]
+Topometric normality requires that closed sets at positive distance admit
+disjoint open neighbourhoods and that $B(F,r)$ be closed for every such $F$
+and every $r>0$ \cite[Definitions~1.1 and~1.2]{BY}. We exhibit a failure
+of the second condition.
+
+\begin{theorem}
+There exist a countable complete pure metric space $M$ and a nonempty
+closed set $F\subseteq\Aut(M)$ such that, for the identity $e$,
+\[
+   \du(e,F)=1,\qquad e\in\overline{B(F,\half)}.
+\]
+Thus $\Aut(M)$ is not topometrically normal. Moreover, $\half$ is the largest real
+number $r$ for which some continuous $1$-Lipschitz function
+$\varphi\colon\Aut(M)\to\R$ satisfies
+\[
+  |\varphi(e)-\varphi(f)|\ge r\qquad\text{for every } f\in F.
+\]
+\end{theorem}
+
+\noindent
+The construction pairs two transpositions. The first records the index
+$n$ in the image of a single point $a_0$. Removing it changes the isometry
+by at most $\half$. The second moves a point by distance one, but its
+support eventually avoids each fixed point.
+
+\newpage
+\section*{Proof}
+
+\noindent\textit{The space.}
+Let $M=A\sqcup B$ with $A=\{a_i:i\in\N\}$ and $B=\{b_i:i\in\N\}$,
+where $\N$ starts at zero and the enumerations have no repetitions.
+Set $d(x,x)=0$. For distinct $x,y$ set $d(x,y)=\half$ if both lie in $A$,
+and $d(x,y)=1$ otherwise. Two nonzero distances sum to at least one,
+so the triangle inequality holds. Every Cauchy sequence is eventually
+constant. Thus $M$ is complete, and its topology is discrete.
+
+The only structure on $M$ is its metric, so $G$ consists of all surjective
+isometries. The supremum defining $\du$ is bounded by one. The metric
+axioms follow pointwise, taking suprema in the triangle inequality.
+Each sublevel set $\{\du\le r\}$ in $G^2$ is the intersection over $x\in M$
+of the closed sets $\{(g,h):d(gx,hx)\le r\}$. Also $\du(g,h)<\half$
+forces $g=h$. Hence $\du$ is lower semicontinuous and induces a topology
+refining the pointwise topology, as required in \cite[Definition~0.1]{BY}.
+
+\medskip
+\noindent\textit{The closed set.}
+Permuting $A$ and $B$ separately preserves $d$. For $n\ge0$ let
+\[
+  \sigma_n=(a_0\ a_{n+1}),\qquad
+  \tau_n=(b_{2(n+1)}\ b_{2(n+1)+1}),\qquad
+  f_n=\sigma_n\tau_n,\qquad v_n=\tau_n,
+\]
+where each transposition fixes every other point. Put $F=\{f_n:n\ge0\}$.
+If $g\in\overline F$, the open neighbourhood of $g$ prescribing its
+value at $a_0$ meets $F$. It contains exactly one $f_n$, since
+$f_n(a_0)=a_{n+1}$. For any $x\in M$, prescribing also the value at $x$
+still gives a neighbourhood meeting $F$. The same $f_n$ must therefore
+agree with $g$ at $x$. Hence $g=f_n$ and $F$ is closed.
+
+\medskip
+\noindent\textit{Failure of normality.}
+The maps $v_n$ fix $A$ and eventually fix each $b_i$, so $v_n\to e$
+pointwise. On $B$ the maps $v_n$ and $f_n$ agree, and on $A$ their values
+are at distance at most $\half$. In contrast, $f_n$ moves $b_{2(n+1)}$
+by one. Thus
+\[
+   \du(v_n,f_n)\le\half,\qquad \du(e,f_n)=1.
+\]
+Thus $v_n\in B(F,\half)$ for every $n$, whereas $\du(e,F)=1$.
+The identity lies in the closure of $B(F,\half)$ and outside the set itself.
+
+\medskip
+\noindent\textit{The optimal gap.}
+The singleton $\{e\}$ is closed, being the intersection of the conditions
+$gx=x$. For $\varphi$ and $r$ as in the theorem,
+\[
+  r\le |\varphi(e)-\varphi(f_n)|
+    \le |\varphi(e)-\varphi(v_n)|+\half.
+\]
+Continuity at $e$ gives $r\le\half$. Equality is attained by
+$\varphi(g)=d(g a_0,a_0)$. Evaluation at $a_0$ is continuous, and the
+reverse triangle inequality bounds $|\varphi(g)-\varphi(h)|$ by
+$d(g a_0,h a_0)\le\du(g,h)$. Finally $\varphi(e)=0$ and
+$\varphi(f_n)=\half$ for every $n$.\hfill$\square$
+
+\medskip
+{\small\noindent\textbf{Formalization.}
+The \href{\repo}{Lean 4 repository} contains the proof in
+\texttt{Topometric.lean}, culminating in \texttt{TopometricCounterexample.counterexample}.
+OpenAI Codex developed the construction, drafted this note and wrote the
+Lean proofs under the author's direction.\par}
+
+\begin{thebibliography}{1}
+\small
+\bibitem{BY}
+Ita\"i Ben Yaacov, \emph{Lipschitz functions on topometric spaces},
+Journal of Logic \& Analysis \textbf{5} (2013), no.~8, 1--21.
+\href{https://doi.org/10.4115/jla.2013.5.8}{doi:10.4115/jla.2013.5.8}.
+\end{thebibliography}
+\end{document}
