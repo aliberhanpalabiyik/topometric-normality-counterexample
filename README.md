@@ -1,6 +1,6 @@
 # An automorphism group that is not topometrically normal
 
-**Ali Berhan Palabıyık** · [Paper (PDF)](paper/Topometric.pdf) · [LaTeX](paper/Topometric.tex) · [Main theorem in Lean](Topometric.lean#L368-L375) · [Proof guide and verification](VERIFICATION.md)
+**Ali Berhan Palabıyık** · [Paper (PDF)](paper/Topometric.pdf) · [LaTeX](paper/Topometric.tex) · [Main theorem in Lean](Topometric.lean#L368-L375) · [Line-by-line comparison](CORRESPONDENCE.md) · [Verification](VERIFICATION.md)
 
 In [*Lipschitz functions on topometric spaces*, Question 2.10](https://math.hawaii.edu/home/jla/187-698-1-PB.pdf#page=12), Itaï Ben Yaacov asks whether the automorphism group of every metric structure is topometrically normal. We give a negative answer using a countably infinite complete metric space whose only nonzero distances are $1/2$ and $1$.
 
@@ -28,7 +28,7 @@ lake env lean --trust=0 -DwarningAsError=true Topometric.lean
 lake env lean --trust=0 -DwarningAsError=true --run Verify.lean
 ```
 
-[Verification details](VERIFICATION.md) include the proof correspondence, axiom checks, kernel replay and PDF build. The [workflow](.github/workflows/verify.yml) runs the Lean checks and rebuilds the note.
+The [line-by-line comparison](CORRESPONDENCE.md) links each mathematical claim to the paper and the relevant Lean declarations. It distinguishes the general results cited in the introduction from the proof for this particular space. [Verification details](VERIFICATION.md) cover the axiom checks, kernel replay and PDF build. The [workflow](.github/workflows/verify.yml) runs the Lean checks and rebuilds the note.
 
 ## Reference
 

@@ -1,10 +1,10 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[sc]{mathpazo}
 \renewcommand{\ttdefault}{lmtt}
 \usepackage{microtype}
-\usepackage[margin=28mm,top=25mm,bottom=25mm,footskip=13mm]{geometry}
+\usepackage[margin=31mm,top=29mm,bottom=29mm,footskip=14mm]{geometry}
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{174965}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
@@ -20,15 +20,15 @@
 \newcommand{\du}{d_{\mathrm u}}
 \newcommand{\Aut}{\operatorname{Aut}}
 \newcommand{\repo}{https://github.com/aliberhanpalabiyik/topometric-normality-counterexample}
-\setlength{\parindent}{1.25em}
+\setlength{\parindent}{1.3em}
 \setlength{\emergencystretch}{1em}
-\linespread{1.04}
+\linespread{1.13}
 \raggedbottom
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries An automorphism group that is not\\[3pt]
-  topometrically normal\par}
+  {\LARGE\bfseries An automorphism group that\\[3pt]
+  is not topometrically normal\par}
   \vspace{10pt}
   {\large Ali Berhan Palabıyık\par}
   \vspace{3pt}
@@ -38,61 +38,69 @@
 \begin{abstract}
 We construct a countably infinite complete metric space whose isometry
 group fails to be topometrically normal, answering a question of Ben Yaacov.
-A closed set lies at uniform distance one from the identity, yet the
-largest gap between them witnessed by a continuous $1$-Lipschitz
-function is exactly one half.
+A closed set lies at uniform distance one from the identity. For each
+member there is a continuous $1$-Lipschitz function witnessing the full
+distance. The best gap one function can achieve on the whole set is one half.
 \end{abstract}
 
+\smallskip
 \noindent{\small\textbf{AI declaration.}
 Under my direction, OpenAI Codex developed the counterexample, drafted
 this paper, and wrote and checked the proofs in Lean~4.\par}
 
 \section*{Introduction}
 
-Let $(M,d)$ be a bounded metric structure and let $G=\Aut(M)$.
-In the \emph{pointwise topology}, a basic neighbourhood of $g\in G$
-consists of those $h\in G$ for which $hx$ lies in a prescribed neighbourhood
-of $gx$ at each of finitely many points $x\in M$.
-The \emph{uniform metric} on $G$ is given by
+Let $(M,d)$ be a bounded metric structure. Its automorphism group
+$G=\Aut(M)$ carries the topology of pointwise convergence and the
+uniform metric
 \[
   \du(g,h)=\sup_{x\in M}d(gx,hx).
 \]
-We use the pointwise topology for closure and continuity on $G$, and
-the uniform metric for distances and Lipschitz bounds.
+A basic neighbourhood of $g$ restricts the images of finitely many
+points to prescribed neighbourhoods of their images under $g$.
+We use this topology for closure and continuity, and $\du$ for
+distances and Lipschitz bounds.
+
+Ben Yaacov proved that $G$ is a completely regular topometric space.
+He asked whether it is always topometrically normal
+\cite[Proposition~2.9 and Question~2.10]{BY}.
 
 \medskip
 \noindent\textbf{Topometric normality.}
-A \emph{topometric space} $(X,\tau,\rho)$ is a topological space $(X,\tau)$
-equipped with a metric $\rho$ whose topology refines $\tau$. We also require
-$\rho$ to be lower semicontinuous, meaning that $\{(x,y):\rho(x,y)\le r\}$
-is closed in $(X,\tau)^2$ for every $r$.
-For $\varnothing\ne F\subseteq X$ and $r>0$, set
+In the finite-valued setting considered here, a topometric space
+$(X,\tau,\rho)$ has a metric $\rho$ whose topology refines $\tau$.
+The metric must also be lower semicontinuous, meaning that
+$\{(x,y):\rho(x,y)\le r\}$ is closed in $(X,\tau)^2$ for every $r$.
+For nonempty $F\subseteq X$ write
 \[
   \rho(x,F)=\inf_{y\in F}\rho(x,y),\qquad
   B(F,r)=\{x\in X:\rho(x,F)\le r\}.
 \]
-The space is \emph{topometrically normal} if closed sets at positive
-distance have disjoint open neighbourhoods and if $B(F,r)$ is closed
-for every nonempty closed $F$ and every $r>0$
+Topometric normality requires both of the following conditions
 \cite[Definitions~0.1, 1.1 and~1.2]{BY}.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \item Closed sets at positive distance have disjoint open neighbourhoods.
+  \item For every nonempty closed $F$ and $r>0$, the set $B(F,r)$ is closed.
+\end{enumerate}
 
-Ben Yaacov proved that $G$ is a completely regular topometric space and
-asked whether it is always topometrically normal
-\cite[Proposition~2.9 and Question~2.10]{BY}. Consider the second condition.
-If $g_n\to g$ pointwise and $\du(g_n,f)\le r$ for a fixed $f\in G$ and
-all $n$, then $\du(g,f)\le r$ by taking limits at each point.
-Does this still hold for distance to a closed set $F$?
+\newpage
+\section*{The counterexample}
 
-Ben Yaacov also poses the question in terms of continuous $1$-Lipschitz
-functions. If $\du(g,h)>r$, there is such a function $\varphi$ with
-$|\varphi(g)-\varphi(h)|>r$. If two closed sets are at distance greater
-than $r$, can one function do this for every pair of points, one from
-each set? In our example the best gap is only half the distance, even
-when one set is a singleton.
+For fixed $f\in G$, the bound $\du(g_n,f)\le r$ passes to a pointwise
+limit $g_n\to g$ by taking limits at each $x\in M$. Condition~(ii)
+requires the same conclusion for distance to a closed set.
+
+Ben Yaacov also asks how well continuous $1$-Lipschitz functions
+separate closed sets. If $\du(g,h)>r>0$, there is such a function
+with $\lvert\varphi(g)-\varphi(h)\rvert>r$ \cite[Proposition~2.9]{BY}.
+Given closed sets $E,H$ at distance greater than $r>0$, can one
+choose a single $\varphi$ with $|\varphi(g)-\varphi(h)|\ge r$ for
+all $g\in E$ and $h\in H$?
 
 \begin{theorem}
-There exist a countably infinite complete metric space $M$ whose
-nonzero distances are exactly $\half$ and $1$, and a nonempty closed set
+There exist a countably infinite complete metric space $M$ with
+nonzero distances exactly $\half$ and $1$, and a nonempty closed set
 $F$ in its full isometry group $G=\Aut(M)$ such that, for the identity $e$,
 \[
    \du(e,F)=1,\qquad e\in\overline{B(F,\half)}.
@@ -105,82 +113,134 @@ $\varphi\colon G\to\R$ satisfies
 \]
 \end{theorem}
 
-\newpage
-\section*{Proof}
+\noindent\textit{Proof.}
+Let $M=A\sqcup B$ be the disjoint union of two copies of $\N$, with
+points $a_i$ and $b_i$ indexed from zero. The assignments $a_i\mapsto 2i$
+and $b_i\mapsto 2i+1$ give an injection into $\N$, while $i\mapsto a_i$
+gives an injection in the other direction. Set $d(x,x)=0$. For distinct
+$x,y$ set $d(x,y)=\half$ if both lie in $A$, and $d(x,y)=1$ otherwise.
+The pairs $(a_0,a_1)$ and $(a_0,b_0)$ realize the two values.
 
-\noindent\textit{The space.}
-Let $M=A\sqcup B$ be the disjoint union of two copies of $\N$, with points
-$a_i$ and $b_i$ indexed from zero. Set $d(x,x)=0$.
-For distinct $x,y$ set $d(x,y)=\half$ if both lie in $A$, and $d(x,y)=1$
-otherwise. Both values occur, at $(a_0,a_1)$ and $(a_0,b_0)$ respectively.
 Two nonzero distances sum to at least one, so the triangle inequality
-holds. Every Cauchy sequence is eventually constant. Thus $M$ is
-complete and discrete.
+holds. Distances below $\half$ force equality. Every Cauchy sequence
+is therefore eventually constant, and every singleton is open.
+Thus $M$ is complete and discrete.
 
-We equip $M$ only with its metric, so its automorphisms are all surjective
-isometries. The supremum defining $\du$ is bounded by one, and taking
-suprema in the pointwise triangle inequality gives the triangle inequality
-for $\du$. Each evaluation $g\mapsto gx$ is continuous, so
+We equip $M$ only with its metric, so its automorphisms are precisely
+the surjective isometries. The supremum defining $\du$ is bounded by
+one. It gives a metric, since $\du(g,h)=0$ forces agreement at every
+point and the triangle inequality follows by taking suprema in
+$d(gx,kx)\le\du(g,h)+\du(h,k)$. Each evaluation $g\mapsto gx$
+is continuous, so
 \[
   \{(g,h):\du(g,h)\le r\}
   =\bigcap_{x\in M}\{(g,h):d(gx,hx)\le r\}
 \]
-is closed in $G^2$. Also $\du(g,h)<\half$ forces $g=h$, so the topology
-induced by $\du$ is discrete and refines the pointwise topology.
+is closed in $G^2$. Also $\du(g,h)<\half$ forces $g=h$, so the uniform
+metric induces the discrete topology and refines the pointwise topology.
 
-\medskip
-\noindent\textit{The closed set.}
+\newpage
+\section*{A metric neighbourhood that is not closed}
+
 Permuting $A$ and $B$ separately preserves $d$. For $n\ge0$ let
 \[
   \sigma_n=(a_0\ a_{n+1}),\qquad
-  \tau_n=(b_{2(n+1)}\ b_{2(n+1)+1}),\qquad
-  f_n=\sigma_n\tau_n,\qquad v_n=\tau_n,
+  \tau_n=(b_{2(n+1)}\ b_{2(n+1)+1}).
 \]
-and put $F=\{f_n:n\ge0\}$. The image of $a_0$ under $\sigma_n$ determines
-$n$, which will ensure that $F$ is closed. The transposition $\tau_n$
-moves a point by one while eventually fixing each given point.
-Removing $\sigma_n$ costs only $\half$ in the uniform metric.
-
-Since $M$ is discrete, prescribing the image of a point is an open
-condition on $G$. If $g\in\overline F$, some $f_n$ agrees with $g$ at
-$a_0$, and $n$ is unique since $f_n(a_0)=a_{n+1}$. For any $x\in M$,
-prescribing agreement at both $a_0$ and $x$ still gives a neighbourhood
-of $g$ meeting $F$. The same $f_n$ must therefore agree with $g$ at
-every $x$. Thus $g=f_n$ and $F$ is closed.
-
-\medskip
-\noindent\textit{Failure of normality.}
-The maps $v_n$ fix $A$ and eventually fix each $b_i$, so $v_n\to e$
-pointwise. The maps $v_n$ and $f_n$ agree on $B$. On $A$ their values
-are at distance at most $\half$, with equality at $a_0$. Since $f_n$
-moves $b_{2(n+1)}$ by one,
+Each fixes every point outside its indicated pair. Put
 \[
-   \du(v_n,f_n)=\half,\qquad \du(e,f_n)=1.
+  f_n=\sigma_n\tau_n,\qquad v_n=\tau_n,\qquad
+  F=\{f_n:n\ge0\}.
 \]
-Thus $v_n\in B(F,\half)$ for every $n$, yet $\du(e,F)=1$.
-Hence $B(F,\half)$ omits its limit point $e$.
+The two transpositions play different roles. The image of $a_0$
+under $f_n$ determines $n$ and will ensure that $F$ is closed.
+The transposition $\tau_n$ moves a point by one, but the pair it
+moves depends on $n$. Removing $\sigma_n$ costs only $\half$ in
+the uniform metric and leaves us with a sequence converging to $e$.
 
-\medskip
-\noindent\textit{The optimal gap.}
-The singleton $\{e\}$ is closed, being the intersection of the conditions
-$gx=x$. For $\varphi$ and $r$ as in the theorem,
+Indeed, $v_n$ fixes $A$ and fixes $b_i$ as soon as $n>i$.
+Thus $v_n\to e$ pointwise.
+
+\subsection*{Why the set is closed}
+
+Suppose $g\in\overline F$. Since $M$ is discrete, prescribing the
+image of a point is an open condition on $G$. In particular,
 \[
-  r\le |\varphi(e)-\varphi(f_n)|
-    \le |\varphi(e)-\varphi(v_n)|+\half.
+  V=\{h\in G:h(a_0)=g(a_0)\}
 \]
-Continuity at $e$ gives $r\le\half$. For each $x\in M$, the displacement
-$\varphi_x(g)=d(gx,x)$ is continuous by continuity of evaluation.
-The reverse triangle inequality gives
-$|\varphi_x(g)-\varphi_x(h)|\le d(gx,hx)\le\du(g,h)$.
-Taking $x=b_{2(n+1)}$ gives a gap of one for $e$ and $f_n$ individually.
-Taking $x=a_0$ gives the optimal gap of $\half$ for every $n$
-simultaneously.\hfill$\square$
+is an open neighbourhood of $g$ and hence contains some $f_n$.
+The index $n$ is unique because $f_n(a_0)=a_{n+1}$.
+
+Now fix any $x\in M$. The open neighbourhood
+$V\cap\{h\in G:h(x)=g(x)\}$ also meets $F$, say in $f_m$.
+Membership in $V$ forces $m=n$. Thus the same $f_n$ agrees with
+$g$ at every $x$, so $g=f_n$ and $F$ is closed.
+
+\subsection*{Why the neighbourhood is not closed}
+
+The maps $v_n$ and $f_n$ agree on $B$.
+On $A$ their values are at distance at most $\half$, with equality
+at $a_0$. Since $f_n$ moves $b_{2(n+1)}$ by one, we have
+\[
+  \du(v_n,f_n)=\half,\qquad \du(e,f_n)=1.
+\]
+Since $F$ contains $f_0$ and all its members are at distance one
+from $e$, we have $\du(e,F)=1$. On the other hand,
+$\du(v_n,F)\le\du(v_n,f_n)=\half$, so every $v_n$ belongs to
+$B(F,\half)$. Consequently
+\[
+  e\in\overline{B(F,\half)}\setminus B(F,\half).
+\]
+This violates condition~(ii) of topometric normality.
+
+\newpage
+\section*{The optimal Lipschitz gap}
+
+The singleton $\{e\}$ is closed, since it is the intersection over
+$x\in M$ of the closed sets $\{g\in G:gx=x\}$. We now compare
+separation from one member of $F$ with separation from all of $F$.
+
+\subsection*{An upper bound for a single function}
+
+Let $\varphi\colon G\to\R$ be continuous and $1$-Lipschitz.
+Suppose that for every $f\in F$ we have $|\varphi(e)-\varphi(f)|\ge r$.
+For each $n$, the triangle inequality and the Lipschitz bound give
+\[
+\begin{aligned}
+ r &\le |\varphi(e)-\varphi(f_n)|\\
+   &\le |\varphi(e)-\varphi(v_n)|+|\varphi(v_n)-\varphi(f_n)|\\
+   &\le |\varphi(e)-\varphi(v_n)|+\half.
+\end{aligned}
+\]
+Thus every $v_n$ belongs to $\{g\in G:|\varphi(e)-\varphi(g)|\ge r-\half\}$.
+Continuity of $\varphi$ makes this set closed, so it contains the limit
+$e$. Substituting $e$ gives $0\ge r-\half$, hence $r\le\half$.
+
+\subsection*{Attaining the bound}
+
+For $x\in M$ put $\varphi_x(g)=d(gx,x)$. This function is continuous
+by continuity of evaluation. The reverse triangle inequality gives
+\[
+  |\varphi_x(g)-\varphi_x(h)|\le d(gx,hx)\le\du(g,h).
+\]
+Since $\varphi_x(e)=0$, the gap at $g$ is precisely $d(x,gx)$.
+
+For each $n$ we can take $x=b_{2(n+1)}$ to obtain a gap of one
+between $e$ and $f_n$. This choice depends on $n$. Taking $x=a_0$
+instead gives
+\[
+  |\varphi_{a_0}(e)-\varphi_{a_0}(f_n)|=\half
+  \qquad\text{for every }n.
+\]
+Thus one function attains the largest possible common gap.\hfill$\square$
 
 \medskip
 {\small\noindent\textbf{Formalization.}
-The \href{\repo/blob/main/VERIFICATION.md}{proof guide} matches each step
-to its declaration in \href{\repo/blob/main/Topometric.lean}{\texttt{Topometric.lean}}.
-The main Lean~4 theorem is \texttt{TopometricCounterexample.counterexample}.\par}
+The Lean~4 proof constructs the space and the closed set explicitly.
+The \href{\repo/blob/main/CORRESPONDENCE.md}{line-by-line guide}
+links the argument to the declarations in
+\href{\repo/blob/main/Topometric.lean}{\texttt{Topometric.lean}},
+including the main theorem \texttt{counterexample}.\par}
 
 \begin{thebibliography}{1}
 \small

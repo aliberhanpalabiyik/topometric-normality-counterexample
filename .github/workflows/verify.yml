@@ -53,4 +53,4 @@ jobs:
           pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Topometric.tex
           pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Topometric.tex
           if grep -E 'undefined references|Citation .* undefined|Overfull|Missing character' Topometric.log; then exit 1; fi
-          pdfinfo Topometric.pdf | grep -Eq '^Pages: +2$'
+          pdfinfo Topometric.pdf | grep -Eq '^Pages: +4$'
